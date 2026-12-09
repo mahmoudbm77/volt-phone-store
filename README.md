@@ -25,7 +25,7 @@ Volt (فولت) is an Arabic, right-to-left online storefront for smartphone acc
 
 ## Live Demo
 
-https://mahmoudbm77.github.io/phone-store/
+https://volt-phone-store.vercel.app/
 
 ## Tech Stack
 
