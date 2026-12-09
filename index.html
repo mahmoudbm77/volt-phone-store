@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>فولت | ملحقات الهواتف الذكية</title>
+  <meta name="description" content="متجر فولت لبيع ملحقات الهواتف: جرابات، شواحن، كوابل، سماعات وباوربانك بأفضل الأسعار. اطلب عبر واتساب.">
+  <meta name="theme-color" content="#E50914">
+
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+
+  <!-- Styles: each file has a single responsibility -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/cart.css">
+
+  <!-- Applies the saved theme before first paint (prevents a flash) -->
+  <script src="js/theme-init.js"></script>
+</head>
+<body>
+
+  <a class="skip-link" href="#products">تخطَّ إلى المنتجات</a>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <!-- LOGO: replace assets/img/logo.svg with your own logo file -->
+      <a class="logo" href="#top" aria-label="الصفحة الرئيسية">
+        <img class="logo-img" src="assets/img/logo.svg" alt="" width="40" height="40">
+        <span class="logo-text" data-store-name>فولت</span>
+      </a>
+
+      <nav class="main-nav" aria-label="التنقل الرئيسي">
+        <a href="#products">المنتجات</a>
+        <a href="#features">لماذا نحن</a>
+        <a href="#how">طريقة الطلب</a>
+        <a href="#contact">تواصل معنا</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="تبديل الوضع الليلي/النهاري">
+          <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+          <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+        </button>
+
+        <button class="icon-btn cart-btn" id="cart-open" type="button" aria-label="فتح السلة" aria-controls="cart-drawer">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.2l2.3 11.2a1.5 1.5 0 0 0 1.5 1.2h8.4a1.5 1.5 0 0 0 1.5-1.1L20.5 8H6.2"/><circle cx="9.5" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg>
+          <span class="cart-badge" id="cart-count" hidden>0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <span class="tag">عروض الشتاء</span>
+          <h1>ملحقات هاتفك <em>بمستوى آخر</em></h1>
+          <p class="lead">جرابات قوية، شواحن سريعة، كوابل أصلية وسماعات بجودة عالية. اختر منتجاتك، أضفها إلى السلة، وأرسل طلبك مباشرة عبر واتساب.</p>
+          <div class="hero-cta">
+            <a class="btn" href="#products">تسوّق الآن</a>
+            <a class="btn btn-ghost" href="#how">كيف أطلب؟</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <img src="assets/img/hero.svg" alt="" width="420" height="520">
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PRODUCTS ============ -->
+    <section class="section" id="products">
+      <div class="wrap">
+        <h2 class="section-title">منتجاتنا <span>المميزة</span></h2>
+        <p class="section-sub">كل المنتجات متوفرة للتسليم السريع. اضغط على «أضف للسلة» ثم أكمل الطلب عبر واتساب.</p>
+
+        <div class="toolbar">
+          <div class="filters" id="filters" role="tablist" aria-label="تصنيفات المنتجات"></div>
+          <label class="search">
+            <span class="sr-only">ابحث عن منتج</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+            <input id="search" type="search" placeholder="ابحث عن منتج..." autocomplete="off">
+          </label>
+        </div>
+
+        <div class="product-grid" id="product-grid" aria-live="polite"></div>
+        <p class="empty" id="empty-state" hidden>لا توجد منتجات مطابقة لبحثك.</p>
+      </div>
+    </section>
+
+    <!-- ============ BAND ============ -->
+    <div class="band">
+      <p>جودة تدوم، سعر يرضيك، وطلب في دقيقة واحدة عبر واتساب.</p>
+    </div>
+
+    <!-- ============ FEATURES ============ -->
+    <section class="section" id="features">
+      <div class="wrap">
+        <h2 class="section-title">لماذا <span>تشتري منا؟</span></h2>
+        <div class="feature-grid">
+          <article class="card feature">
+            <b>01</b>
+            <h3>منتجات أصلية</h3>
+            <p>نختار الملحقات بعناية ونضمن لك جودتها قبل التسليم.</p>
+          </article>
+          <article class="card feature">
+            <b>02</b>
+            <h3>توصيل سريع</h3>
+            <p>نجهّز طلبك ونسلّمه في أسرع وقت ممكن إلى باب بيتك.</p>
+          </article>
+          <article class="card feature">
+            <b>03</b>
+            <h3>ضمان الاستبدال</h3>
+            <p>وصلك منتج به عيب؟ نستبدله لك دون تعقيد.</p>
+          </article>
+          <article class="card feature">
+            <b>04</b>
+            <h3>دعم مباشر</h3>
+            <p>تحدث معنا على واتساب في أي وقت وسنساعدك في اختيار الأنسب.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HOW TO ORDER ============ -->
+    <section class="section" id="how">
+      <div class="wrap">
+        <h2 class="section-title">كيف <span>تطلب؟</span></h2>
+        <p class="section-sub">أربع خطوات بسيطة وصل طلبك إلينا.</p>
+        <ol class="steps">
+          <li><b>تصفّح المنتجات.</b> اختر التصنيف الذي يناسبك أو ابحث بالاسم.</li>
+          <li><b>أضف إلى السلة.</b> عدّل الكميات كما تريد من السلة.</li>
+          <li><b>اكتب بياناتك.</b> الاسم والعنوان وأي ملاحظات للتوصيل.</li>
+          <li><b>أرسل عبر واتساب.</b> يصلنا طلبك جاهزاً وسنؤكده معك فوراً.</li>
+        </ol>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer" id="contact">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="#top">
+          <img class="logo-img" src="assets/img/logo.svg" alt="" width="40" height="40">
+          <span class="logo-text" data-store-name>فولت</span>
+        </a>
+        <p>وجهتك الأولى لملحقات الهواتف الذكية. جودة، سعر، وخدمة تستحقها.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>روابط سريعة</h4>
+        <ul>
+          <li><a href="#products">المنتجات</a></li>
+          <li><a href="#features">لماذا نحن</a></li>
+          <li><a href="#how">طريقة الطلب</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>تواصل معنا</h4>
+        <ul>
+          <li><a id="footer-whatsapp" href="#" target="_blank" rel="noopener">واتساب</a></li>
+          <li><span data-store-hours>يومياً من 9 صباحاً حتى 10 مساءً</span></li>
+          <li><span data-store-city>طرابلس، ليبيا</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="wrap footer-bottom">
+      <p>&copy; <span id="year"></span> <span data-store-name>فولت</span>. جميع الحقوق محفوظة.</p>
+      <p class="footer-links"><a href="privacy.html">سياسة الخصوصية</a> · <a href="terms.html">الشروط والأحكام</a></p>
+    </div>
+  </footer>
+
+  <!-- ============ CART DRAWER ============ -->
+  <div class="overlay" id="overlay" hidden></div>
+
+  <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" aria-hidden="true">
+    <div class="cart-head">
+      <h2 id="cart-title">سلة المشتريات</h2>
+      <button class="icon-btn" id="cart-close" type="button" aria-label="إغلاق السلة">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+
+    <div class="cart-body">
+      <ul class="cart-list" id="cart-list"></ul>
+      <div class="cart-empty" id="cart-empty">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.2l2.3 11.2a1.5 1.5 0 0 0 1.5 1.2h8.4a1.5 1.5 0 0 0 1.5-1.1L20.5 8H6.2"/><circle cx="9.5" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg>
+        <p>سلتك فارغة حالياً</p>
+        <a class="btn btn-small" href="#products" id="cart-browse">تصفّح المنتجات</a>
+      </div>
+    </div>
+
+    <form class="cart-foot" id="checkout-form" novalidate>
+      <div class="cart-total">
+        <span>الإجمالي</span>
+        <strong id="cart-total">0</strong>
+      </div>
+
+      <label class="field">
+        <span>الاسم الكامل</span>
+        <input id="customer-name" name="name" type="text" autocomplete="name" required placeholder="مثال: أحمد محمد">
+      </label>
+      <label class="field">
+        <span>العنوان / ملاحظات التوصيل</span>
+        <textarea id="customer-note" name="note" rows="2" placeholder="المدينة، المنطقة، أقرب نقطة دالة"></textarea>
+      </label>
+      <p class="form-error" id="form-error" role="alert" hidden></p>
+
+      <button class="btn btn-whatsapp" id="checkout-btn" type="submit">
+        <svg class="icon icon-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.25-1.38A9.9 9.9 0 1 0 12.04 2zm5.7 14.1c-.24.68-1.4 1.3-1.93 1.38-.5.07-1.12.1-1.8-.11a16 16 0 0 1-1.63-.6c-2.87-1.24-4.74-4.13-4.88-4.32-.14-.19-1.17-1.56-1.17-2.97s.74-2.1 1-2.39c.26-.29.57-.36.76-.36h.55c.18 0 .42-.07.65.5.24.58.82 2 .89 2.14.07.15.12.32.02.51-.1.2-.15.32-.29.49-.15.17-.31.38-.44.5-.15.15-.3.31-.13.6.17.3.77 1.27 1.65 2.05 1.14 1.01 2.1 1.32 2.4 1.47.3.14.47.12.65-.07.17-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.7.8 2 .95.29.15.49.22.56.34.07.13.07.7-.17 1.38z"/></svg>
+        إرسال الطلب عبر واتساب
+      </button>
+      <button class="btn-link" id="cart-clear" type="button">تفريغ السلة</button>
+    </form>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Scripts: load order matters (each depends on the ones above) -->
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/whatsapp.js"></script>
+  <script src="js/toast.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/catalog.js"></script>
+  <script src="js/cart-ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

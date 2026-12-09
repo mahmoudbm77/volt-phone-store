@@ -1,0 +1,60 @@
+/* ==========================================================
+   variables.css — design tokens only (colors, spacing, type)
+   Light is the default; dark applies via OS preference or
+   an explicit data-theme="dark" set by the toggle.
+   ========================================================== */
+
+:root {
+  /* Brand */
+  --red: #E50914;
+  --hot: #FF202A;
+  --whatsapp: #25D366;
+  --whatsapp-dark: #1ebe5b;
+
+  /* Light theme */
+  --bg: #f6f2ee;
+  --fg: #141414;
+  --card: #ffffff;
+  --muted: #555555;
+  --line: #dddddd;
+  --header-bg: rgba(246, 242, 238, .88);
+  --shadow: 0 10px 30px rgba(0, 0, 0, .08);
+
+  /* Always-dark surfaces (hero, footer) */
+  --ink: #090909;
+  --ink-text: #ffffff;
+  --ink-muted: #D6D6D6;
+
+  /* Type */
+  --font: Cairo, system-ui, "Segoe UI", Tahoma, sans-serif;
+
+  /* Shape & motion */
+  --radius: 14px;
+  --radius-lg: 18px;
+  --ease: cubic-bezier(.4, 0, .2, 1);
+  --t: .25s;
+  --maxw: 1100px;
+  --header-h: 68px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #090909;
+    --fg: #ffffff;
+    --card: #171717;
+    --muted: #D6D6D6;
+    --line: #2a2a2a;
+    --header-bg: rgba(9, 9, 9, .88);
+    --shadow: 0 10px 30px rgba(0, 0, 0, .5);
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #090909;
+  --fg: #ffffff;
+  --card: #171717;
+  --muted: #D6D6D6;
+  --line: #2a2a2a;
+  --header-bg: rgba(9, 9, 9, .88);
+  --shadow: 0 10px 30px rgba(0, 0, 0, .5);
+}
